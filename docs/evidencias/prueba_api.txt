@@ -1,0 +1,290 @@
+Prueba CRUD de la API ContentFlow — 2026-12-02 16:19:14 — http://127.0.0.1:8000
+
+GET /salud  ->  HTTP 200
+  respuesta: {
+    "estado": "ok",
+    "base": "contentflow",
+    "colecciones": {
+      "usuarios": 500,
+      "publicaciones": 500,
+      "reacciones": 500,
+      "comentarios": 500,
+      "campanas": 500
+    }
+  }
+
+POST /publicaciones  ->  HTTP 201
+  cuerpo: {"usuario_id": "user_12", "contenido": "Guía rápida: 5 herramientas de IA para estudiar", "categoria": "Tecnología", "tipo": "Texto", "hashtags": ["#ia", "#tecnologia"]}
+  respuesta: {
+    "_id": "pub_api_834691c9",
+    "usuario_id": "user_12",
+    "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
+    "categoria": "Tecnología",
+    "tipo": "Texto",
+    "hashtags": [
+      "#ia",
+      "#tecnologia"
+    ],
+    "fecha_publicacion": "2026-12-02T16:19:16",
+    "origen": "api"
+  }
+
+GET /publicaciones?categoria=Tecnología&hashtag=%23ia&limite=3  ->  HTTP 200
+  respuesta: [
+    {
+      "_id": "pub_api_834691c9",
+      "usuario_id": "user_12",
+      "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
+      "categoria": "Tecnología",
+      "tipo": "Texto",
+      "hashtags": [
+        "#ia",
+        "#tecnologia"
+      ],
+      "fecha_publicacion": "2026-12-02T16:19:16",
+      "origen": "api"
+    }
+  ]
+
+PATCH /publicaciones/pub_api_834691c9  ->  HTTP 200
+  cuerpo: {"tipo": "Video", "hashtags": ["#ia", "#tecnologia", "#tutorial"]}
+  respuesta: {
+    "_id": "pub_api_834691c9",
+    "usuario_id": "user_12",
+    "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
+    "categoria": "Tecnología",
+    "tipo": "Video",
+    "hashtags": [
+      "#ia",
+      "#tecnologia",
+      "#tutorial"
+    ],
+    "fecha_publicacion": "2026-12-02T16:19:16",
+    "origen": "api",
+    "fecha_modificacion": "2026-12-02T16:19:16"
+  }
+
+POST /reacciones  ->  HTTP 201
+  cuerpo: {"usuario_id": "user_40", "publicacion_id": "pub_api_834691c9", "tipo_reaccion": "Me encanta"}
+  respuesta: {
+    "_id": "react_api_2abe3a3a",
+    "usuario_id": "user_40",
+    "publicacion_id": "pub_api_834691c9",
+    "tipo_reaccion": "Me encanta",
+    "fecha": "2026-12-02T16:19:17",
+    "origen": "api"
+  }
+
+POST /comentarios  ->  HTTP 201
+  cuerpo: {"usuario_id": "user_77", "publicacion_id": "pub_api_834691c9", "comentario": "¿Pueden subir la segunda parte?"}
+  respuesta: {
+    "_id": "comm_api_faed976f",
+    "usuario_id": "user_77",
+    "publicacion_id": "pub_api_834691c9",
+    "comentario": "¿Pueden subir la segunda parte?",
+    "fecha": "2026-12-02T16:19:18",
+    "likes": 0,
+    "origen": "api"
+  }
+
+POST /comentarios/comm_api_faed976f/like  ->  HTTP 200
+  respuesta: {
+    "_id": "comm_api_faed976f",
+    "likes": 1
+  }
+
+PATCH /comentarios/comm_api_faed976f  ->  HTTP 200
+  cuerpo: {"comentario": "¿Pueden subir la segunda parte? ¡Gracias!"}
+  respuesta: {
+    "_id": "comm_api_faed976f",
+    "usuario_id": "user_77",
+    "publicacion_id": "pub_api_834691c9",
+    "comentario": "¿Pueden subir la segunda parte? ¡Gracias!",
+    "fecha": "2026-12-02T16:19:18",
+    "likes": 1,
+    "origen": "api"
+  }
+
+GET /publicaciones/pub_api_834691c9  ->  HTTP 200
+  respuesta: {
+    "_id": "pub_api_834691c9",
+    "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
+    "categoria": "Tecnología",
+    "tipo": "Video",
+    "hashtags": [
+      "#ia",
+      "#tecnologia",
+      "#tutorial"
+    ],
+    "fecha_publicacion": "2026-12-02T16:19:16",
+    "autor": {
+      "_id": "user_12",
+      "pais": "Portugal"
+    },
+    "total_reacciones": 1,
+    "total_comentarios": 1,
+    "likes_comentarios": 1.0
+  }
+
+GET /publicaciones/pub_api_834691c9/comentarios?orden=likes  ->  HTTP 200
+  respuesta: [
+    {
+      "_id": "comm_api_faed976f",
+      "usuario_id": "user_77",
+      "publicacion_id": "pub_api_834691c9",
+      "comentario": "¿Pueden subir la segunda parte? ¡Gracias!",
+      "fecha": "2026-12-02T16:19:18",
+      "likes": 1,
+      "origen": "api"
+    }
+  ]
+
+GET /kpis/resumen  ->  HTTP 200
+  respuesta: {
+    "interacciones": 1002,
+    "reacciones": 501,
+    "comentarios": 501,
+    "publicaciones": 501,
+    "engagement_por_publicacion": 2.0,
+    "usuarios_activos": 420,
+    "pct_usuarios_activos": 84.0,
+    "calculado": "2026-12-02T16:19:21"
+  }
+
+GET /kpis/categorias  ->  HTTP 200
+  respuesta: [
+    {
+      "categoria": "Tecnología",
+      "publicaciones": 112,
+      "interacciones": 222,
+      "promedio": 1.98
+    },
+    {
+      "categoria": "Educación",
+      "publicaciones": 102,
+      "interacciones": 214,
+      "promedio": 2.1
+    },
+    {
+      "categoria": "Cultura",
+      "publicaciones": 105,
+      "interacciones": 197,
+      "promedio": 1.88
+    },
+    {
+      "categoria": "Deportes",
+      "publicaciones": 100,
+      "interacciones": 195,
+      "promedio": 1.95
+    },
+    {
+      "categoria": "Entretenimiento",
+      "publicaciones": 82,
+      "interacciones": 174,
+      "promedio": 2.12
+    }
+  ]
+
+GET /kpis/top-usuarios?limite=5  ->  HTTP 200
+  respuesta: [
+    {
+      "usuario_id": "user_473",
+      "pais": "Guinea-Bissau",
+      "interacciones": 8
+    },
+    {
+      "usuario_id": "user_311",
+      "pais": "Botswana",
+      "interacciones": 7
+    },
+    {
+      "usuario_id": "user_141",
+      "pais": "Korea",
+      "interacciones": 6
+    },
+    {
+      "usuario_id": "user_289",
+      "pais": "Colombia",
+      "interacciones": 6
+    },
+    {
+      "usuario_id": "user_300",
+      "pais": "Sierra Leone",
+      "interacciones": 6
+    }
+  ]
+
+GET /kpis/campanas/camp_1  ->  HTTP 200
+  respuesta: {
+    "campana": "camp_1",
+    "nombre": "Campaña Exist",
+    "objetivo": "Captar nuevos usuarios",
+    "ventana": [
+      "2025-03-21T17:28:06",
+      "2025-06-10T11:21:43"
+    ],
+    "publicaciones": 5,
+    "reacciones": 1,
+    "comentarios": 0,
+    "meta_reacciones_y_comentarios": 1112,
+    "pct_logro": 0.09
+  }
+
+PATCH /publicaciones/pub_no_existe  ->  HTTP 404
+  cuerpo: {"tipo": "Video"}
+  respuesta: {
+    "detail": "No existe pub_no_existe en publicaciones"
+  }
+
+POST /publicaciones  ->  HTTP 422
+  cuerpo: {"usuario_id": "user_12", "contenido": "x", "categoria": "Política", "tipo": "Texto"}
+  respuesta: {
+    "detail": [
+      {
+        "type": "literal_error",
+        "loc": [
+          "body",
+          "categoria"
+        ],
+        "msg": "Input should be 'Tecnología', 'Deportes', 'Entretenimiento', 'Educación' or 'Cultura'",
+        "input": "Política",
+        "ctx": {
+          "expected": "'Tecnología', 'Deportes', 'Entretenimiento', 'Educación' or 'Cultura'"
+        }
+      }
+    ]
+  }
+
+DELETE /reacciones/react_api_2abe3a3a  ->  HTTP 204
+
+DELETE /comentarios/comm_api_faed976f  ->  HTTP 204
+
+DELETE /publicaciones/pub_api_834691c9  ->  HTTP 200
+  respuesta: {
+    "eliminada": "pub_api_834691c9",
+    "reacciones_eliminadas": 0,
+    "comentarios_eliminados": 0,
+    "campanas_actualizadas": 0
+  }
+
+GET /publicaciones/pub_api_834691c9  ->  HTTP 404
+  respuesta: {
+    "detail": "No existe pub_api_834691c9 en publicaciones"
+  }
+
+GET /salud  ->  HTTP 200
+  respuesta: {
+    "estado": "ok",
+    "base": "contentflow",
+    "colecciones": {
+      "usuarios": 500,
+      "publicaciones": 500,
+      "reacciones": 500,
+      "comentarios": 500,
+      "campanas": 500
+    }
+  }
+
+Conteos antes:   {'usuarios': 500, 'publicaciones': 500, 'reacciones': 500, 'comentarios': 500, 'campanas': 500}
+Conteos después: {'usuarios': 500, 'publicaciones': 500, 'reacciones': 500, 'comentarios': 500, 'campanas': 500}
+La base quedó igual que al inicio: sí

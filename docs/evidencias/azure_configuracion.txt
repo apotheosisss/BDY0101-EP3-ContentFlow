@@ -1,0 +1,36 @@
+Evidencia de configuración Azure Cosmos DB — 2026-12-02 16:20:23
+
+> az account show
+Suscripcion         Estado
+------------------  --------
+Azure for Students  Enabled
+
+> az cosmosdb show -g rg-contentflow -n contentflow-mongo-wus
+Cuenta                 Tipo     Region    Version    Consistencia    Tls    Estado
+---------------------  -------  --------  ---------  --------------  -----  ---------
+contentflow-mongo-wus  MongoDB  West US   4.2        Session         Tls12  Succeeded
+
+> az cosmosdb show ... capacidades
+EnableServerless
+EnableMongo
+
+> az cosmosdb mongodb database list -g rg-contentflow -a contentflow-mongo-wus
+Base
+-----------
+contentflow
+
+> az cosmosdb mongodb collection list -g rg-contentflow -a contentflow-mongo-wus -d contentflow
+Coleccion      Indices
+-------------  ---------
+usuarios       1
+publicaciones  4
+comentarios    5
+campanas       1
+reacciones     4
+
+> python scripts\cargar_datos.py --verificar   (conexión PyMongo y conteo de documentos)
+usuarios          500 documentos
+publicaciones     500 documentos
+reacciones        500 documentos
+comentarios       500 documentos
+campanas          500 documentos

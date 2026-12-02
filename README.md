@@ -1,18 +1,21 @@
 # ContentFlow — Explotación de datos NoSQL para el análisis organizacional
 
-Evaluación Parcial N°3 · BDY0101 Base de Datos No Relacionales · Duoc UC · Caso Forma A
+Evaluación Parcial N°3 y Evaluación Final Transversal · BDY0101 Bases de Datos No Relacionales · Duoc UC · Caso Forma A
 
 **Integrantes:** Claudio Aro · Guillermo Cerda · Manuel Díaz  
 **Docente:** Germán Barrientos · **Sección:** 001D
 
-Pipeline de datos que extrae la base documental de **ContentFlow** desde **Azure Cosmos DB (API para MongoDB)**, la transforma con **Python (PyMongo + pandas)** en un modelo estrella y la presenta en un tablero interactivo de **Power BI** con 4 KPIs.
+Pipeline de datos que extrae la base documental de **ContentFlow** desde **Azure Cosmos DB (API para MongoDB)**, la transforma con **Python (PyMongo + pandas)** en un modelo estrella y la presenta en un tablero interactivo de **Power BI** con 4 KPIs. Una **API REST (FastAPI)** expone las operaciones CRUD y KPIs en vivo sobre la misma base.
 
-📄 **Informe técnico:** [`docs/informe/Informe_ContentFlow.pdf`](docs/informe/Informe_ContentFlow.pdf)
+📄 **Informe técnico final (EFT):** [`docs/informe_final/Informe_Final_ContentFlow.pdf`](docs/informe_final/Informe_Final_ContentFlow.pdf)  
+📄 Informe parcial (EP3): [`docs/informe/Informe_ContentFlow.pdf`](docs/informe/Informe_ContentFlow.pdf)
 
 ```
 Azure Cosmos DB (API MongoDB 4.2)  ──►  etl_contentflow.py  ──►  data/processed/*.csv  ──►  Power BI (.pbip)
 5 colecciones · 2.500 documentos       $lookup $unwind $group     modelo estrella             4 páginas · 26 medidas DAX
                                         + 21 transformaciones       + bitácora                  4 KPIs + calidad de datos
+          ▲
+          └──►  api/main.py (FastAPI)  ◄──►  aplicaciones: CRUD + KPIs en vivo  ·  /docs (Swagger)
 ```
 
 ## KPIs
@@ -36,6 +39,7 @@ Azure Cosmos DB (API MongoDB 4.2)  ──►  etl_contentflow.py  ──►  dat
 ## Estructura
 
 ```
+api/main.py               API REST (FastAPI): CRUD de publicaciones e interacciones + KPIs
 data/raw/                 JSON del anexo (datos simulados del caso)
 data/processed/           tablas del modelo + bitacora_transformaciones.csv
 scripts/
@@ -46,9 +50,12 @@ scripts/
   registrar_tarea.ps1     (opcional) programa actualizar.ps1 en Windows
   preparar_equipo.ps1     deja listo cualquier computador en un paso
   demo_en_vivo.py         inserta / revierte datos para demostrar la actualización
-  construir_informe.py    genera el informe HTML y PDF
+  probar_api.py           prueba CRUD de punta a punta contra la API
+  evidencia_azure.ps1     registra la configuración de la cuenta en Azure
+  construir_informe.py    genera el informe parcial (EP3)
+  construir_informe_final.py  genera el informe final (EFT), carta y con índice paginado
 powerbi/ContentFlow.pbip  proyecto Power BI (abrir con Power BI Desktop)
-docs/                     informe y capturas
+docs/                     informes, capturas y evidencias (Azure CLI, prueba de la API)
 ```
 
 ## Cómo ejecutarlo
@@ -64,6 +71,21 @@ Requisitos: Python 3.10+, Power BI Desktop y acceso a la cuenta de Cosmos DB.
 
 Actualizaciones posteriores: `powershell -File scripts\actualizar.ps1` y luego **Actualizar** en Power BI.
 
+### API REST
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api.main:app      # http://127.0.0.1:8000/docs
+.\.venv\Scripts\python.exe scripts\probar_api.py          # crea, lee, actualiza y elimina; deja la base igual
+```
+
+| CRUD | Endpoints |
+|---|---|
+| Create | `POST /publicaciones` · `POST /comentarios` · `POST /reacciones` |
+| Read | `GET /publicaciones?categoria=&tipo=&hashtag=&desde=` · `GET /publicaciones/{id}` · `GET /publicaciones/{id}/comentarios` |
+| Update | `PATCH /publicaciones/{id}` · `PATCH /comentarios/{id}` · `POST /comentarios/{id}/like` (`$inc`) |
+| Delete | `DELETE /publicaciones/{id}` (en cascada) · `DELETE /comentarios/{id}` · `DELETE /reacciones/{id}` |
+| KPIs | `GET /kpis/resumen` · `/kpis/categorias` · `/kpis/top-usuarios` · `/kpis/campanas/{id}` |
+
 ### Demo de actualización
 
 ```powershell
@@ -77,4 +99,5 @@ powershell -File scripts\actualizar.ps1                         # ETL
 
 - Se usa **PyMongo 4.10.1** porque las versiones posteriores no admiten servidores MongoDB 4.2 (versión de la cuenta Cosmos DB).
 - El 49,5 % de las interacciones del anexo tiene fecha anterior a su publicación: se marcan con `consistente_temporal` en vez de eliminarse (ver informe, sección 5).
+- Cosmos DB exige un índice para ordenar por un campo (`sort`); `cargar_datos.py` crea los índices de `fecha` y `likes` que usa la API.
 - El ETL no extrae nombres de usuario y descarta el correo tras obtener su dominio.

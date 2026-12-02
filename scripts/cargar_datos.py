@@ -36,8 +36,8 @@ COLECCIONES = {
 # Índices que aceleran los $lookup del ETL
 INDICES = {
     "publicaciones": ["usuario_id", "categoria", "fecha_publicacion"],
-    "reacciones": ["usuario_id", "publicacion_id"],
-    "comentarios": ["usuario_id", "publicacion_id"],
+    "reacciones": ["usuario_id", "publicacion_id", "fecha"],
+    "comentarios": ["usuario_id", "publicacion_id", "fecha", "likes"],
 }
 
 

@@ -3,3 +3,7 @@ pymongo==4.10.1
 pandas==3.1.1
 numpy==2.5.5
 python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+# solo para construir el informe final (índice paginado)
+pymupdf==2.1
