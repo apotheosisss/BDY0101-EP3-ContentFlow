@@ -104,13 +104,13 @@
 <!-- ============================== 2 ============================== -->
 <h2 id="s2" class="salto">2. Descripción de la necesidad cubierta</h2>
 <h3 id="s2-1">2.1 Preguntas de negocio</h3>
-<p>El proyecto responde a cuatro preguntas de la gerencia. Cada una se asocia a un área funcional, a una decisión concreta y al lugar de la solución donde se responde:</p>
+<p>El proyecto responde a cuatro preguntas de la gerencia. Cada una se asocia a un nivel de decisión (operacional: el día a día, como cuándo publicar; táctica: ajustes por período, como qué formatos priorizar; estratégica: retención y presupuesto de campañas a más largo plazo), a un área funcional, a una decisión concreta y al lugar de la solución donde se responde:</p>
 <table>
-  <tr><th style="width:23%">Pregunta de negocio</th><th style="width:15%">Área funcional</th><th>Decisión que habilita</th><th style="width:17%">Dónde se responde</th></tr>
-  <tr><td>¿Qué contenido es más popular?</td><td>Contenido / editorial</td><td>Priorizar categorías, formatos (imagen, video, texto) y hashtags con más interacciones por publicación.</td><td>Tablero: Resumen · Contenido</td></tr>
-  <tr><td>¿Cuándo conviene publicar?</td><td>Contenido / marketing</td><td>Definir el calendario editorial por hora y día de la semana.</td><td>Tablero: Contenido y horarios</td></tr>
-  <tr><td>¿Quién es la audiencia y quiénes son los usuarios más activos?</td><td>Comunidad / retención</td><td>Segmentar por país, dispositivo y género; identificar embajadores y usuarios inactivos.</td><td>Tablero: Audiencia · API <code>/kpis/top-usuarios</code></td></tr>
-  <tr><td>¿Tienen éxito las campañas?</td><td>Marketing / gerencia</td><td>Comparar el logro de metas por objetivo y reasignar presupuesto.</td><td>Tablero: Campañas · API <code>/kpis/campanas/{id}</code></td></tr>
+  <tr><th style="width:21%">Pregunta de negocio</th><th style="width:11%">Nivel</th><th style="width:14%">Área funcional</th><th>Decisión que habilita</th><th style="width:17%">Dónde se responde</th></tr>
+  <tr><td>¿Qué contenido es más popular?</td><td>Táctica</td><td>Contenido / editorial</td><td>Priorizar categorías, formatos (imagen, video, texto) y hashtags con más interacciones por publicación.</td><td>Tablero: Resumen · Contenido</td></tr>
+  <tr><td>¿Cuándo conviene publicar?</td><td>Operacional</td><td>Contenido / marketing</td><td>Definir el calendario editorial por hora y día de la semana.</td><td>Tablero: Contenido y horarios</td></tr>
+  <tr><td>¿Quién es la audiencia y quiénes son los usuarios más activos?</td><td>Estratégica</td><td>Comunidad / retención</td><td>Segmentar por país, dispositivo y género; identificar embajadores y usuarios inactivos.</td><td>Tablero: Audiencia · API <code>/kpis/top-usuarios</code></td></tr>
+  <tr><td>¿Tienen éxito las campañas?</td><td>Estratégica</td><td>Marketing / gerencia</td><td>Comparar el logro de metas por objetivo y reasignar presupuesto.</td><td>Tablero: Campañas · API <code>/kpis/campanas/{id}</code></td></tr>
 </table>
 <p>Junto a estas preguntas analíticas existe una necesidad operativa: la aplicación de ContentFlow y otros servicios (por ejemplo, moderación de comentarios) deben crear, consultar, modificar y eliminar publicaciones e interacciones. La API REST (sección 3.4) cubre esa necesidad sin que esos sistemas accedan directamente a la base.</p>
 
@@ -228,7 +228,7 @@ db.reacciones.count_documents({"publicacion_id": {"$in": pubs_campana},
   <li>Todas las fechas almacenadas como <strong>texto</strong> ISO-8601.</li>
   <li><strong>495 interacciones (49,5 %)</strong> con fecha anterior a la de su publicación: inconsistencia de origen.</li>
   <li><strong>1 reacción duplicada</strong> (mismo usuario y misma publicación).</li>
-  <li><strong>108 campañas</strong> comparten nombre con otra (392 nombres distintos para 500 campañas).</li>
+  <li><strong>199 campañas</strong> comparten su nombre con otra (392 nombres distintos para 500 campañas).</li>
   <li>La meta <code>compartidos</code> existe en las campañas, pero ninguna colección registra acciones de compartir.</li>
 </ul>
 <p>A partir de ese perfil se aplicaron 21 transformaciones, agrupadas así (detalle completo en la sección 4.3):</p>
@@ -290,7 +290,7 @@ in
   <tr><td>publicaciones</td><td>autor, categoría, tipo, fecha → hora, día y franja; hashtags</td><td><code>contenido</code> → largo en caracteres</td><td>Categoría, tipo y horario responden “qué contenido” y “cuándo publicar”. El texto libre no se analiza; su largo sí puede relacionarse con la interacción.</td></tr>
   <tr><td>reacciones</td><td>usuario, publicación, tipo de reacción → sentimiento, fecha</td><td>—</td><td>Base de los KPIs de popularidad y percepción.</td></tr>
   <tr><td>comentarios</td><td>usuario, publicación, likes, fecha</td><td><code>comentario</code> → largo</td><td>Los likes miden la calidad de la conversación; el texto no se usa en los KPIs.</td></tr>
-  <tr><td>campañas</td><td>objetivo, fechas, publicaciones asociadas, metas de likes y comentarios</td><td><code>nombre</code> (no único); meta de compartidos (sin datos)</td><td>Permiten medir el logro de cada campaña dentro de su ventana. El nombre se repite en 108 campañas, por lo que se identifica por <code>_id</code>.</td></tr>
+  <tr><td>campañas</td><td>objetivo, fechas, publicaciones asociadas, metas de likes y comentarios</td><td><code>nombre</code> (no único); meta de compartidos (sin datos)</td><td>Permiten medir el logro de cada campaña dentro de su ventana. El nombre se repite en 199 campañas, por lo que se identifica por <code>_id</code>.</td></tr>
 </table>
 <h3 id="s4-2">4.2 Agregaciones y cálculos intermedios</h3>
 <table>
