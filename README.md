@@ -82,6 +82,7 @@ Actualizaciones posteriores: `powershell -File scripts\actualizar.ps1` y luego *
 |---|---|
 | Create | `POST /publicaciones` · `POST /comentarios` · `POST /reacciones` |
 | Read | `GET /publicaciones?categoria=&tipo=&hashtag=&desde=` · `GET /publicaciones/{id}` · `GET /publicaciones/{id}/comentarios` |
+| Read (usuarios y campañas) | `GET /usuarios?pais=&dispositivo=` · `GET /usuarios/{id}` · `GET /campanas?objetivo=&vigente_en=&publicacion_id=` · `GET /campanas/{id}` |
 | Update | `PATCH /publicaciones/{id}` · `PATCH /comentarios/{id}` · `POST /comentarios/{id}/like` (`$inc`) |
 | Delete | `DELETE /publicaciones/{id}` (en cascada) · `DELETE /comentarios/{id}` · `DELETE /reacciones/{id}` |
 | KPIs | `GET /kpis/resumen` · `/kpis/categorias` · `/kpis/top-usuarios` · `/kpis/campanas/{id}` |

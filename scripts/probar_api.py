@@ -66,6 +66,11 @@ def main() -> None:
     llamar("GET", "/kpis/categorias")
     llamar("GET", "/kpis/top-usuarios?limite=5")
     llamar("GET", "/kpis/campanas/camp_1")
+    llamar("GET", "/usuarios?dispositivo=M%C3%B3vil&limite=3")
+    llamar("GET", "/usuarios/user_12")
+    llamar("GET", "/campanas?objetivo=Aumentar%20engagement&vigente_en=2025-06-01&limite=3")
+    llamar("GET", "/campanas/camp_1")
+    llamar("GET", "/usuarios/user_no_existe", esperado=404)
     llamar("PATCH", "/publicaciones/pub_no_existe", {"tipo": "Video"}, 404)
     llamar("POST", "/publicaciones", {"usuario_id": "user_12", "contenido": "x",
                                       "categoria": "Política", "tipo": "Texto"}, 422)

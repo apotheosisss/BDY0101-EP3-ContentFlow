@@ -1,4 +1,4 @@
-Prueba CRUD de la API ContentFlow — 2026-12-02 16:19:14 — http://127.0.0.1:8000
+Prueba CRUD de la API ContentFlow — 2026-12-16 17:09:26 — http://127.0.0.1:8000
 
 GET /salud  ->  HTTP 200
   respuesta: {
@@ -16,7 +16,7 @@ GET /salud  ->  HTTP 200
 POST /publicaciones  ->  HTTP 201
   cuerpo: {"usuario_id": "user_12", "contenido": "Guía rápida: 5 herramientas de IA para estudiar", "categoria": "Tecnología", "tipo": "Texto", "hashtags": ["#ia", "#tecnologia"]}
   respuesta: {
-    "_id": "pub_api_834691c9",
+    "_id": "pub_api_9a78a89c",
     "usuario_id": "user_12",
     "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
     "categoria": "Tecnología",
@@ -25,14 +25,14 @@ POST /publicaciones  ->  HTTP 201
       "#ia",
       "#tecnologia"
     ],
-    "fecha_publicacion": "2026-12-02T16:19:16",
+    "fecha_publicacion": "2026-12-16T17:09:28",
     "origen": "api"
   }
 
 GET /publicaciones?categoria=Tecnología&hashtag=%23ia&limite=3  ->  HTTP 200
   respuesta: [
     {
-      "_id": "pub_api_834691c9",
+      "_id": "pub_api_9a78a89c",
       "usuario_id": "user_12",
       "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
       "categoria": "Tecnología",
@@ -41,15 +41,15 @@ GET /publicaciones?categoria=Tecnología&hashtag=%23ia&limite=3  ->  HTTP 200
         "#ia",
         "#tecnologia"
       ],
-      "fecha_publicacion": "2026-12-02T16:19:16",
+      "fecha_publicacion": "2026-12-16T17:09:28",
       "origen": "api"
     }
   ]
 
-PATCH /publicaciones/pub_api_834691c9  ->  HTTP 200
+PATCH /publicaciones/pub_api_9a78a89c  ->  HTTP 200
   cuerpo: {"tipo": "Video", "hashtags": ["#ia", "#tecnologia", "#tutorial"]}
   respuesta: {
-    "_id": "pub_api_834691c9",
+    "_id": "pub_api_9a78a89c",
     "usuario_id": "user_12",
     "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
     "categoria": "Tecnología",
@@ -59,55 +59,55 @@ PATCH /publicaciones/pub_api_834691c9  ->  HTTP 200
       "#tecnologia",
       "#tutorial"
     ],
-    "fecha_publicacion": "2026-12-02T16:19:16",
+    "fecha_publicacion": "2026-12-16T17:09:28",
     "origen": "api",
-    "fecha_modificacion": "2026-12-02T16:19:16"
+    "fecha_modificacion": "2026-12-16T17:09:28"
   }
 
 POST /reacciones  ->  HTTP 201
-  cuerpo: {"usuario_id": "user_40", "publicacion_id": "pub_api_834691c9", "tipo_reaccion": "Me encanta"}
+  cuerpo: {"usuario_id": "user_40", "publicacion_id": "pub_api_9a78a89c", "tipo_reaccion": "Me encanta"}
   respuesta: {
-    "_id": "react_api_2abe3a3a",
+    "_id": "react_api_d8581472",
     "usuario_id": "user_40",
-    "publicacion_id": "pub_api_834691c9",
+    "publicacion_id": "pub_api_9a78a89c",
     "tipo_reaccion": "Me encanta",
-    "fecha": "2026-12-02T16:19:17",
+    "fecha": "2026-12-16T17:09:29",
     "origen": "api"
   }
 
 POST /comentarios  ->  HTTP 201
-  cuerpo: {"usuario_id": "user_77", "publicacion_id": "pub_api_834691c9", "comentario": "¿Pueden subir la segunda parte?"}
+  cuerpo: {"usuario_id": "user_77", "publicacion_id": "pub_api_9a78a89c", "comentario": "¿Pueden subir la segunda parte?"}
   respuesta: {
-    "_id": "comm_api_faed976f",
+    "_id": "comm_api_873236e7",
     "usuario_id": "user_77",
-    "publicacion_id": "pub_api_834691c9",
+    "publicacion_id": "pub_api_9a78a89c",
     "comentario": "¿Pueden subir la segunda parte?",
-    "fecha": "2026-12-02T16:19:18",
+    "fecha": "2026-12-16T17:09:30",
     "likes": 0,
     "origen": "api"
   }
 
-POST /comentarios/comm_api_faed976f/like  ->  HTTP 200
+POST /comentarios/comm_api_873236e7/like  ->  HTTP 200
   respuesta: {
-    "_id": "comm_api_faed976f",
+    "_id": "comm_api_873236e7",
     "likes": 1
   }
 
-PATCH /comentarios/comm_api_faed976f  ->  HTTP 200
+PATCH /comentarios/comm_api_873236e7  ->  HTTP 200
   cuerpo: {"comentario": "¿Pueden subir la segunda parte? ¡Gracias!"}
   respuesta: {
-    "_id": "comm_api_faed976f",
+    "_id": "comm_api_873236e7",
     "usuario_id": "user_77",
-    "publicacion_id": "pub_api_834691c9",
+    "publicacion_id": "pub_api_9a78a89c",
     "comentario": "¿Pueden subir la segunda parte? ¡Gracias!",
-    "fecha": "2026-12-02T16:19:18",
+    "fecha": "2026-12-16T17:09:30",
     "likes": 1,
     "origen": "api"
   }
 
-GET /publicaciones/pub_api_834691c9  ->  HTTP 200
+GET /publicaciones/pub_api_9a78a89c  ->  HTTP 200
   respuesta: {
-    "_id": "pub_api_834691c9",
+    "_id": "pub_api_9a78a89c",
     "contenido": "Guía rápida: 5 herramientas de IA para estudiar",
     "categoria": "Tecnología",
     "tipo": "Video",
@@ -116,7 +116,7 @@ GET /publicaciones/pub_api_834691c9  ->  HTTP 200
       "#tecnologia",
       "#tutorial"
     ],
-    "fecha_publicacion": "2026-12-02T16:19:16",
+    "fecha_publicacion": "2026-12-16T17:09:28",
     "autor": {
       "_id": "user_12",
       "pais": "Portugal"
@@ -126,14 +126,14 @@ GET /publicaciones/pub_api_834691c9  ->  HTTP 200
     "likes_comentarios": 1.0
   }
 
-GET /publicaciones/pub_api_834691c9/comentarios?orden=likes  ->  HTTP 200
+GET /publicaciones/pub_api_9a78a89c/comentarios?orden=likes  ->  HTTP 200
   respuesta: [
     {
-      "_id": "comm_api_faed976f",
+      "_id": "comm_api_873236e7",
       "usuario_id": "user_77",
-      "publicacion_id": "pub_api_834691c9",
+      "publicacion_id": "pub_api_9a78a89c",
       "comentario": "¿Pueden subir la segunda parte? ¡Gracias!",
-      "fecha": "2026-12-02T16:19:18",
+      "fecha": "2026-12-16T17:09:30",
       "likes": 1,
       "origen": "api"
     }
@@ -148,7 +148,7 @@ GET /kpis/resumen  ->  HTTP 200
     "engagement_por_publicacion": 2.0,
     "usuarios_activos": 420,
     "pct_usuarios_activos": 84.0,
-    "calculado": "2026-12-02T16:19:21"
+    "calculado": "2026-12-16T17:09:33"
   }
 
 GET /kpis/categorias  ->  HTTP 200
@@ -230,6 +230,197 @@ GET /kpis/campanas/camp_1  ->  HTTP 200
     "pct_logro": 0.09
   }
 
+GET /usuarios?dispositivo=M%C3%B3vil&limite=3  ->  HTTP 200
+  respuesta: [
+    {
+      "_id": "user_10",
+      "nombre": "Barbara Gonzalez",
+      "pais": "Tajikistan",
+      "genero": "Femenino",
+      "fecha_registro": "2025-02-15T06:11:04",
+      "dispositivo": "Móvil",
+      "dominio_correo": "gmail.com"
+    },
+    {
+      "_id": "user_18",
+      "nombre": "William Ruiz",
+      "pais": "Northern Mariana Islands",
+      "genero": "Femenino",
+      "fecha_registro": "2024-12-31T04:47:46",
+      "dispositivo": "Móvil",
+      "dominio_correo": "davis-atkins.com"
+    },
+    {
+      "_id": "user_19",
+      "nombre": "Catherine Maxwell",
+      "pais": "Montenegro",
+      "genero": "Otro",
+      "fecha_registro": "2024-12-19T11:50:22",
+      "dispositivo": "Móvil",
+      "dominio_correo": "kennedy.com"
+    }
+  ]
+
+GET /usuarios/user_12  ->  HTTP 200
+  respuesta: {
+    "_id": "user_12",
+    "nombre": "Shelia Waller",
+    "pais": "Portugal",
+    "genero": "Masculino",
+    "fecha_registro": "2024-12-03T02:52:45",
+    "dispositivo": "Desktop",
+    "dominio_correo": "scott.com",
+    "actividad": {
+      "publicaciones": 1,
+      "reacciones": 1,
+      "comentarios": 2
+    },
+    "activo": true
+  }
+
+GET /campanas?objetivo=Aumentar%20engagement&vigente_en=2025-06-01&limite=3  ->  HTTP 200
+  respuesta: [
+    {
+      "_id": "camp_3",
+      "nombre": "Campaña Deep",
+      "fecha_inicio": "2025-01-22T03:47:37",
+      "fecha_fin": "2025-06-19T21:48:42",
+      "objetivo": "Aumentar engagement",
+      "publicaciones_asociadas": [
+        "pub_213",
+        "pub_98",
+        "pub_108"
+      ],
+      "metricas_objetivo": {
+        "likes": 918,
+        "comentarios": 309,
+        "compartidos": 214
+      }
+    },
+    {
+      "_id": "camp_6",
+      "nombre": "Campaña Item",
+      "fecha_inicio": "2024-09-10T04:35:22",
+      "fecha_fin": "2025-06-03T07:51:29",
+      "objetivo": "Aumentar engagement",
+      "publicaciones_asociadas": [
+        "pub_485",
+        "pub_435",
+        "pub_334",
+        "pub_154"
+      ],
+      "metricas_objetivo": {
+        "likes": 818,
+        "comentarios": 93,
+        "compartidos": 229
+      }
+    },
+    {
+      "_id": "camp_9",
+      "nombre": "Campaña Almost",
+      "fecha_inicio": "2024-08-04T22:18:16",
+      "fecha_fin": "2025-06-27T11:23:00",
+      "objetivo": "Aumentar engagement",
+      "publicaciones_asociadas": [
+        "pub_80",
+        "pub_72",
+        "pub_356",
+        "pub_241",
+        "pub_391"
+      ],
+      "metricas_objetivo": {
+        "likes": 162,
+        "comentarios": 355,
+        "compartidos": 137
+      }
+    }
+  ]
+
+GET /campanas/camp_1  ->  HTTP 200
+  respuesta: {
+    "_id": "camp_1",
+    "nombre": "Campaña Exist",
+    "fecha_inicio": "2025-03-21T17:28:06",
+    "fecha_fin": "2025-06-10T11:21:43",
+    "objetivo": "Captar nuevos usuarios",
+    "publicaciones_asociadas": [
+      "pub_418",
+      "pub_64",
+      "pub_48",
+      "pub_497",
+      "pub_90"
+    ],
+    "metricas_objetivo": {
+      "likes": 692,
+      "comentarios": 420,
+      "compartidos": 294
+    },
+    "publicaciones": [
+      {
+        "_id": "pub_418",
+        "usuario_id": "user_442",
+        "fecha_publicacion": "2025-03-22T08:03:17",
+        "categoria": "Cultura",
+        "hashtags": [
+          "#aprendizaje",
+          "#series",
+          "#futbol"
+        ],
+        "tipo": "Imagen"
+      },
+      {
+        "_id": "pub_64",
+        "usuario_id": "user_362",
+        "fecha_publicacion": "2025-02-09T05:21:40",
+        "categoria": "Tecnología",
+        "hashtags": [
+          "#cultura",
+          "#futbol",
+          "#aprendizaje"
+        ],
+        "tipo": "Video"
+      },
+      {
+        "_id": "pub_48",
+        "usuario_id": "user_219",
+        "fecha_publicacion": "2025-06-15T14:59:50",
+        "categoria": "Educación",
+        "hashtags": [
+          "#cultura",
+          "#series"
+        ],
+        "tipo": "Imagen"
+      },
+      {
+        "_id": "pub_497",
+        "usuario_id": "user_326",
+        "fecha_publicacion": "2025-04-09T23:42:16",
+        "categoria": "Tecnología",
+        "hashtags": [
+          "#cultura"
+        ],
+        "tipo": "Texto"
+      },
+      {
+        "_id": "pub_90",
+        "usuario_id": "user_497",
+        "fecha_publicacion": "2025-03-11T05:50:47",
+        "categoria": "Deportes",
+        "hashtags": [
+          "#aprendizaje",
+          "#cultura",
+          "#futbol"
+        ],
+        "tipo": "Video"
+      }
+    ]
+  }
+
+GET /usuarios/user_no_existe  ->  HTTP 404
+  respuesta: {
+    "detail": "No existe user_no_existe en usuarios"
+  }
+
 PATCH /publicaciones/pub_no_existe  ->  HTTP 404
   cuerpo: {"tipo": "Video"}
   respuesta: {
@@ -255,21 +446,21 @@ POST /publicaciones  ->  HTTP 422
     ]
   }
 
-DELETE /reacciones/react_api_2abe3a3a  ->  HTTP 204
+DELETE /reacciones/react_api_d8581472  ->  HTTP 204
 
-DELETE /comentarios/comm_api_faed976f  ->  HTTP 204
+DELETE /comentarios/comm_api_873236e7  ->  HTTP 204
 
-DELETE /publicaciones/pub_api_834691c9  ->  HTTP 200
+DELETE /publicaciones/pub_api_9a78a89c  ->  HTTP 200
   respuesta: {
-    "eliminada": "pub_api_834691c9",
+    "eliminada": "pub_api_9a78a89c",
     "reacciones_eliminadas": 0,
     "comentarios_eliminados": 0,
     "campanas_actualizadas": 0
   }
 
-GET /publicaciones/pub_api_834691c9  ->  HTTP 404
+GET /publicaciones/pub_api_9a78a89c  ->  HTTP 404
   respuesta: {
-    "detail": "No existe pub_api_834691c9 en publicaciones"
+    "detail": "No existe pub_api_9a78a89c en publicaciones"
   }
 
 GET /salud  ->  HTTP 200

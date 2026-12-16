@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import re
+import urllib.parse
 import subprocess
 import sys
 import tempfile
@@ -45,7 +46,7 @@ def prueba_api() -> tuple[str, str]:
                     "error esperado: categoría inválida" if codigo == "422" else
                     "confirma la eliminación" if codigo == "404" else "")
         filas.append(f"<tr><td>{i}</td><td><span class='verbo {metodo}'>{metodo}</span></td>"
-                     f"<td><code>{html.escape(ruta)}</code></td><td><span class='ok'>{codigo}</span>"
+                     f"<td><code>{html.escape(urllib.parse.unquote(ruta))}</code></td><td><span class='ok'>{codigo}</span>"
                      f"{' · ' + esperado if esperado else ''}</td></tr>")
     tabla = ("<table><tr><th style='width:5%'>#</th><th style='width:12%'>Método</th><th>Ruta</th>"
              "<th style='width:22%'>HTTP</th></tr>" + "".join(filas) + "</table>")

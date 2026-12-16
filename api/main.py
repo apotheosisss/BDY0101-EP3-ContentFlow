@@ -254,6 +254,80 @@ def eliminar_reaccion(react_id: str) -> Response:
     return Response(status_code=204)
 
 
+# ---------------------------------------------------------------- usuarios y campañas (lectura)
+def usuario_publico(u: dict) -> dict:
+    """Privacidad: del correo solo se expone el dominio, igual que en el ETL."""
+    u = dict(u)
+    correo = u.pop("correo", None)
+    u["dominio_correo"] = correo.split("@", 1)[1] if correo and "@" in correo else None
+    return u
+
+
+@app.get("/usuarios", tags=["Usuarios"], summary="Listar usuarios con filtros (R)")
+def listar_usuarios(
+    pais: str | None = None,
+    dispositivo: str | None = Query(default=None, examples=["Móvil"]),
+    registrado_desde: str | None = Query(default=None, description="Fecha ISO, ej. 2025-01-01"),
+    limite: int = Query(default=20, ge=1, le=500),
+) -> list[dict]:
+    filtro: dict = {}
+    if pais:
+        filtro["pais"] = pais
+    if dispositivo:
+        filtro["dispositivo"] = dispositivo
+    if registrado_desde:
+        filtro["fecha_registro"] = {"$gte": registrado_desde}
+    return [usuario_publico(u) for u in db().usuarios.find(filtro).limit(limite)]
+
+
+@app.get("/usuarios/{usuario_id}", tags=["Usuarios"], summary="Perfil con su actividad (R)")
+def obtener_usuario(usuario_id: str) -> dict:
+    u = db().usuarios.find_one({"_id": usuario_id})
+    if not u:
+        raise HTTPException(404, f"No existe {usuario_id} en usuarios")
+    filtro = {"usuario_id": usuario_id}
+    perfil = usuario_publico(u)
+    perfil["actividad"] = {
+        "publicaciones": db().publicaciones.count_documents(filtro),
+        "reacciones": db().reacciones.count_documents(filtro),
+        "comentarios": db().comentarios.count_documents(filtro),
+    }
+    perfil["activo"] = (perfil["actividad"]["reacciones"] + perfil["actividad"]["comentarios"]) > 0
+    return perfil
+
+
+@app.get("/campanas", tags=["Campañas"], summary="Listar campañas con filtros (R)")
+def listar_campanas(
+    objetivo: Literal["Captar nuevos usuarios", "Aumentar engagement", "Promover contenido"] | None = None,
+    vigente_en: str | None = Query(default=None, description="Campañas activas en esa fecha ISO"),
+    publicacion_id: str | None = Query(default=None, description="Campañas que incluyen esa publicación"),
+    limite: int = Query(default=20, ge=1, le=500),
+) -> list[dict]:
+    filtro: dict = {}
+    if objetivo:
+        filtro["objetivo"] = objetivo
+    if vigente_en:
+        filtro["fecha_inicio"] = {"$lte": vigente_en}
+        filtro["fecha_fin"] = {"$gte": vigente_en}
+    if publicacion_id:
+        filtro["publicaciones_asociadas"] = publicacion_id  # busca dentro del arreglo
+    return list(db().campanas.find(filtro).limit(limite))
+
+
+@app.get("/campanas/{camp_id}", tags=["Campañas"], summary="Campaña con sus publicaciones (R)")
+def obtener_campana(camp_id: str) -> dict:
+    pipeline = [
+        {"$match": {"_id": camp_id}},
+        {"$lookup": {"from": "publicaciones", "localField": "publicaciones_asociadas",
+                     "foreignField": "_id", "as": "publicaciones"}},
+        {"$project": {"publicaciones.contenido": 0}},
+    ]
+    res = list(db().campanas.aggregate(pipeline))
+    if not res:
+        raise HTTPException(404, f"No existe {camp_id} en campanas")
+    return res[0]
+
+
 # ---------------------------------------------------------------- KPIs calculados en la base
 @app.get("/kpis/resumen", tags=["KPIs"], summary="KPIs generales calculados en Cosmos DB")
 def kpis_resumen() -> dict:
