@@ -8,6 +8,9 @@ $raiz = Split-Path -Parent $PSScriptRoot
 $logDir = Join-Path $raiz 'logs'
 New-Item -ItemType Directory -Force $logDir | Out-Null
 $log = Join-Path $logDir ("etl_{0:yyyy-MM-dd}.log" -f (Get-Date))
+# Python escribe en UTF-8 y PowerShell lo lee como UTF-8 (si no, los acentos quedan como "├│" en el log)
+$env:PYTHONIOENCODING = 'utf-8'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 "[{0:yyyy-MM-dd HH:mm:ss}] Inicio de actualización" -f (Get-Date) | Add-Content $log -Encoding utf8
 try {
